@@ -10,22 +10,30 @@ function SearchResults(){
     );
     return (
         <main className="results-page">
+
             <div className="results-header">
-                <div className="destination-grid">
-                    <h1>Exploring {destination}</h1>
-                    <p>Find your next unforgettable experience.</p>
-                    {filteredDestinations.map((place) => (
-                        <div className="destination-card" key={place.id}>
-                            <img src={place.image} alt={place.name} />
-                            <div className="destination-info">
-                            <h2>{place.name}</h2>
-                            <p>{place.country}</p>
-                            <p>{place.description}</p>
-                            </div>
-                        </div>
-                    ))}
+            <h1>Exploring {destination}</h1>
+            <p>Find your next unforgettable experience.</p>
+            </div>
+
+            <div className="destination-grid">
+
+            {filteredDestinations.length === 0 && (
+                <p>No destinations found. Try another search!</p>
+            )}
+
+            {filteredDestinations.map((place) => (
+                <div className="destination-card" key={place.id}>
+                <img src={place.image} alt={place.name} />
+
+                <div className="destination-info">
+                    <h2>{place.name}</h2>
+                    <p>{place.country}</p>
+                    <p>{place.description}</p>
                 </div>
-                
+                </div>
+            ))}
+
             </div>
         </main>
     );
