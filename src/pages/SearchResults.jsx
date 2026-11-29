@@ -1,6 +1,7 @@
 import './SearchResults.css';
 import destinations from '../data/destinations';
 import {useSearchParams} from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 function SearchResults(){
     const [searchParams]=useSearchParams();
@@ -24,15 +25,19 @@ function SearchResults(){
             )}
 
             {filteredDestinations.map((place) => (
-                <div className="destination-card" key={place.id}>
-                <img src={place.image} alt={place.name} />
+                <Link
+                    to={`/destination/${place.id}`}
+                    className="destination-card"
+                    key={place.id}
+                >
+                    <img src={place.image} alt={place.name} />
 
-                <div className="destination-info">
-                    <h2>{place.name}</h2>
-                    <p>{place.country}</p>
-                    <p>{place.description}</p>
-                </div>
-                </div>
+                    <div className="destination-info">
+                        <h2>{place.name}</h2>
+                        <p>{place.country}</p>
+                        <p>{place.description}</p>
+                    </div>
+                </Link>
             ))}
 
             </div>

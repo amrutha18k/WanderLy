@@ -1,0 +1,67 @@
+.destination-details {
+  padding: 35px 8%;
+}
+
+.destination-hero {
+  position: relative;
+  height: 480px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.destination-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.destination-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    transparent
+  );
+}
+
+.destination-hero-content {
+  position: absolute;
+  bottom: 45px;
+  left: 45px;
+  right: 45px;
+  color: white;
+  z-index: 1;
+}
+
+.destination-hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: 56px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.destination-hero-content p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.destination-about {
+  padding: 55px 20px;
+  max-width: 850px;
+}
+
+.destination-about h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+  color: #526B56;
+  margin-bottom: 18px;
+}
+
+.destination-about p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #666;
+}

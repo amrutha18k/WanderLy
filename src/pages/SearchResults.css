@@ -69,6 +69,10 @@
   }
 }
 
+.destination-card {
+  text-decoration: none;
+  color: inherit;
+}
 @media (max-width: 600px) {
   .destination-grid {
     grid-template-columns: 1fr;
