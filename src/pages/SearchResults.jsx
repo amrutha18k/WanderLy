@@ -6,7 +6,8 @@ function SearchResults(){
     const [searchParams]=useSearchParams();
     const destination=searchParams.get('destination');
     const filteredDestinations = destinations.filter((place) =>
-        place.name.toLowerCase().includes(destination.toLowerCase())
+        place.name.toLowerCase().includes(destination.toLowerCase()) ||
+        place.country.toLowerCase().includes(destination.toLowerCase())
     );
     return (
         <main className="results-page">
