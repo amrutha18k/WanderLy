@@ -49,21 +49,27 @@ function MyTrips() {
                             className="my-trip-card"
                             key={place.place_id}
                         >
-                            {place.image && (
-                                <img src={place.image} alt={name} />
-                            )}
+                            <Link
+                                to={`/destination/${encodeURIComponent(place.place_id)}`}
+                                state={{ destination: place }}
+                                className="my-trip-link"
+                            >
+                                {place.image && (
+                                    <img src={place.image} alt={name} />
+                                )}
 
-                            <div className="my-trip-info">
-                                <h2>{name}</h2>
-                                <p>{place.country}</p>
+                                <div className="my-trip-info">
+                                    <h2>{name}</h2>
+                                    <p>{place.country}</p>
+                                </div>
+                            </Link>
 
-                                <button
-                                    className="remove-button"
-                                    onClick={() => handleRemove(place.place_id)}
-                                >
-                                    Remove
-                                </button>
-                            </div>
+                            <button
+                                className="remove-button"
+                                onClick={() => handleRemove(place.place_id)}
+                            >
+                                Remove
+                            </button>
                         </div>
                     );
                 })}

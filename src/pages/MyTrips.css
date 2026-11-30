@@ -117,3 +117,14 @@
   background-color: #A05245;
   color: white;
 }
+.my-trip-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.my-trip-link img {
+    width: 100%;
+    display: block;
+}

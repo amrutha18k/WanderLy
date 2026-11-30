@@ -194,7 +194,13 @@ function DestinationDetails() {
 
                 <div className="nearby-grid">
                     {places.map((place) => (
-                        <div className="nearby-card" key={place.place_id}>
+                        <a
+                            className="nearby-card"
+                            key={place.place_id}
+                            href={`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lon}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             {placeImages[place.place_id] && (
                                 <img
                                     src={placeImages[place.place_id]}
@@ -207,7 +213,7 @@ function DestinationDetails() {
                             <span>
                                 {(place.distance / 1000).toFixed(1)} km away
                             </span>
-                        </div>
+                        </a>
                     ))}
                 </div>
             </section>

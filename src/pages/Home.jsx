@@ -38,7 +38,7 @@ function Home(){
 
     try {
         const results = await searchDestinations(destination.trim());
-
+        console.log("Search results:", results);
         navigate('/search', {
             state: {
                 results: results,

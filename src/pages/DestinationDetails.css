@@ -192,3 +192,9 @@
     border-radius: 8px;
     margin-bottom: 16px;
 }
+.nearby-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
