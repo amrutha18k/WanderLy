@@ -1,16 +1,18 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './MyTrips.css';
 
 function MyTrips() {
-  const [savedDestinations, setSavedDestinations] = useState(() => {
-    return JSON.parse(
-      localStorage.getItem('savedDestinations')
-    ) || [];
-  });
+    const [savedDestinations, setSavedDestinations] = useState(() => {
+        return JSON.parse(
+            localStorage.getItem('savedDestinations')
+        ) || [];
+    });
+
     function handleRemove(id) {
         const updatedDestinations = savedDestinations.filter(
-            (place) => place.id !== id
+            (place) => place.place_id !== id
         );
 
         localStorage.setItem(
@@ -20,13 +22,17 @@ function MyTrips() {
 
         setSavedDestinations(updatedDestinations);
     }
+
     return (
         <main className="my-trips-page">
+
             <div className="my-trips-header">
-            <h1>My Trips</h1>
-            <p>Your saved destinations, all in one place.</p>
+                <h1>My Trips</h1>
+                <p>Your saved destinations, all in one place.</p>
             </div>
+
             <div className="my-trips-grid">
+
                 {savedDestinations.length === 0 && (
                     <div className="empty-trips">
                         <h2>No saved destinations yet!</h2>
@@ -34,30 +40,34 @@ function MyTrips() {
                         <Link to="/">Explore destinations</Link>
                     </div>
                 )}
-                {savedDestinations.map((place) => (
-                    <Link
-                    to={`/destination/${place.id}`}
-                    className="my-trip-card"
-                    key={place.id}
-                    >
-                    <img src={place.image} alt={place.name} />
 
-                    <div className="my-trip-info">
-                        <h2>{place.name}</h2>
-                        <p>{place.country}</p>
-                        <button
-                            className="remove-button"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                handleRemove(place.id);
-                            }}
-                            >
-                            Remove
-                        </button>
-                    </div>
-                    </Link>
-                ))}
+                {savedDestinations.map((place) => {
+                    const name = place.name || place.city || 'Unknown destination';
+
+                    return (
+                        <div
+                            className="my-trip-card"
+                            key={place.place_id}
+                        >
+                            {place.image && (
+                                <img src={place.image} alt={name} />
+                            )}
+
+                            <div className="my-trip-info">
+                                <h2>{name}</h2>
+                                <p>{place.country}</p>
+
+                                <button
+                                    className="remove-button"
+                                    onClick={() => handleRemove(place.place_id)}
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    );
+                })}
+
             </div>
         </main>
     );

@@ -2,6 +2,8 @@ import './Home.css'
 import {useState} from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import getWeather from '../services/weather';
+import searchDestinations from '../services/destination';
 
 function Home(){
     const navigate=useNavigate();
@@ -12,6 +14,10 @@ function Home(){
     'https://images.unsplash.com/photo-1519608487953-e999c86e7455',
     'https://images.unsplash.com/photo-1530789253388-582c481c54b0'
     ];
+    useEffect(() => {
+        getWeather();
+    }, []);
+    
     const [currentImage, setCurrentImage] = useState(0);
     useEffect(() => {
     const timer = setInterval(() => {
@@ -25,12 +31,25 @@ function Home(){
     };
 
     }, []);
-    function handleSearch() {
-        if(destination.trim()==""){
-            return;
-        }
-        navigate(`/search?destination=${encodeURIComponent(destination.trim())}`);
+    async function handleSearch() {
+    if (destination.trim() === "") {
+        return;
     }
+
+    try {
+        const results = await searchDestinations(destination.trim());
+
+        navigate('/search', {
+            state: {
+                results: results,
+                query: destination.trim()
+            }
+        });
+
+    } catch (error) {
+        console.error("Search failed:", error);
+    }
+}
     return (
         <>
         <main>

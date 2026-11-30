@@ -1,48 +1,75 @@
 import './SearchResults.css';
-import destinations from '../data/destinations';
-import {useSearchParams} from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
+import getDestinationImage from '../utils/getDestinationImage';
+import { useEffect, useState } from 'react';
 
-function SearchResults(){
-    const [searchParams]=useSearchParams();
-    const destination=searchParams.get('destination');
-    const filteredDestinations = destinations.filter((place) =>
-        place.name.toLowerCase().includes(destination.toLowerCase()) ||
-        place.country.toLowerCase().includes(destination.toLowerCase())
-    );
+function SearchResults() {
+    const location = useLocation();
+
+    const results = location.state?.results || [];
+    const query = location.state?.query || '';
+    const [images, setImages] = useState({});
+
+    useEffect(() => {
+        async function loadImages() {
+            for (const place of results) {
+                try {
+                    const imageUrl = await getDestinationImage(place);
+
+                    setImages((prevImages) => ({
+                        ...prevImages,
+                        [place.place_id]: imageUrl
+                    }));
+                } catch (error) {
+                    console.error('Image loading failed:', error);
+                }
+            }
+        }
+
+        loadImages();
+    }, [results]);
     return (
         <main className="results-page">
 
             <div className="results-header">
-            <h1>Exploring {destination}</h1>
-            <p>Find your next unforgettable experience.</p>
+                <h1>Exploring {query}</h1>
+                <p>Find your next unforgettable experience.</p>
             </div>
 
             <div className="destination-grid">
 
-            {filteredDestinations.length === 0 && (
-                <p>No destinations found. Try another search!</p>
-            )}
+                {results.length === 0 && (
+                    <p>No destinations found. Try another search!</p>
+                )}
 
-            {filteredDestinations.map((place) => (
-                <Link
-                    to={`/destination/${place.id}`}
-                    className="destination-card"
-                    key={place.id}
-                >
-                    <img src={place.image} alt={place.name} />
-
-                    <div className="destination-info">
-                        <h2>{place.name}</h2>
-                        <p>{place.country}</p>
-                        <p>{place.description}</p>
-                    </div>
-                </Link>
-            ))}
+                {results.map((place) => (
+                    <Link
+                        to={`/destination/${encodeURIComponent(place.place_id)}`}
+                        state={{
+                            destination: {
+                                ...place,
+                                image: images[place.place_id]
+                            }
+                        }}
+                        className="destination-card"
+                        key={place.place_id}
+                    >
+                        <img
+                            src={images[place.place_id]}
+                            alt={place.name || place.city || query}
+                        />
+                        <div className="destination-info">
+                            <h2>{place.name || place.city || query}</h2>
+                            <p>{place.country}</p>
+                            <p>{place.formatted}</p>
+                        </div>
+                    </Link>
+                ))}
 
             </div>
         </main>
     );
 }
+
 
 export default SearchResults;

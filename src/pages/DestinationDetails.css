@@ -80,3 +80,108 @@
 .save-button:hover {
   background-color: #3E5542;
 }
+.weather-section {
+    margin: 50px 8%;
+}
+
+.weather-section h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: #526B56;
+    margin-bottom: 20px;
+}
+
+.weather-card {
+    background-color: #EEE9DD;
+    padding: 30px;
+    border-radius: 14px;
+    max-width: 450px;
+    box-shadow: 0 4px 15px rgba(41, 45, 40, 0.06);
+}
+
+.weather-card h3 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: #526B56;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.weather-card p {
+    color: #777;
+    font-size: 15px;
+    margin-top: 12px;
+}
+.nearby-section {
+    padding: 50px 8%;
+}
+
+.nearby-section h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: normal;
+    color: #526B56;
+    margin-bottom: 10px;
+}
+
+.nearby-section > p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.nearby-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.nearby-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2DACC;
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nearby-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(41, 45, 40, 0.1);
+}
+
+.nearby-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #526B56;
+    margin-bottom: 12px;
+}
+
+.nearby-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.nearby-card span {
+    color: #B68B62;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .nearby-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nearby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nearby-section h2 {
+        font-size: 28px;
+    }
+}
