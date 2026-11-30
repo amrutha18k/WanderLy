@@ -81,7 +81,7 @@ function Home(){
                 <p>Designed by Amrutha Sai.</p>
                 <p>Made for the love of travelling ♡</p>
             </div>
-        </footer>
+        </footer> 
         </>
     );
 }
