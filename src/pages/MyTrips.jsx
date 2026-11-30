@@ -24,58 +24,88 @@ function MyTrips() {
     }
 
     return (
-        <main className="my-trips-page">
+        <>
+            <main className="my-trips-page">
 
-            <div className="my-trips-header">
-                <h1>My Trips</h1>
-                <p>Your saved destinations, all in one place.</p>
-            </div>
+                <div className="my-trips-header">
+                    <h1>My Trips</h1>
+                    <p>Your saved destinations, all in one place.</p>
+                </div>
 
-            <div className="my-trips-grid">
+                <div className="my-trips-grid">
 
-                {savedDestinations.length === 0 && (
-                    <div className="empty-trips">
-                        <h2>No saved destinations yet!</h2>
-                        <p>Start exploring and save places you'd love to visit.</p>
-                        <Link to="/">Explore destinations</Link>
-                    </div>
-                )}
-
-                {savedDestinations.map((place) => {
-                    const name = place.name || place.city || 'Unknown destination';
-
-                    return (
-                        <div
-                            className="my-trip-card"
-                            key={place.place_id}
-                        >
-                            <Link
-                                to={`/destination/${encodeURIComponent(place.place_id)}`}
-                                state={{ destination: place }}
-                                className="my-trip-link"
-                            >
-                                {place.image && (
-                                    <img src={place.image} alt={name} />
-                                )}
-
-                                <div className="my-trip-info">
-                                    <h2>{name}</h2>
-                                    <p>{place.country}</p>
-                                </div>
-                            </Link>
-
-                            <button
-                                className="remove-button"
-                                onClick={() => handleRemove(place.place_id)}
-                            >
-                                Remove
-                            </button>
+                    {savedDestinations.length === 0 && (
+                        <div className="empty-trips">
+                            <h2>No saved destinations yet!</h2>
+                            <p>
+                                Start exploring and save places
+                                you'd love to visit.
+                            </p>
+                            <Link to="/">Explore destinations</Link>
                         </div>
-                    );
-                })}
+                    )}
 
-            </div>
-        </main>
+                    {savedDestinations.map((place) => {
+                        const name =
+                            place.name ||
+                            place.city ||
+                            'Unknown destination';
+
+                        return (
+                            <div
+                                className="my-trip-card"
+                                key={place.place_id}
+                            >
+                                <Link
+                                    to={`/destination/${encodeURIComponent(place.place_id)}`}
+                                    state={{ destination: place }}
+                                    className="my-trip-link"
+                                >
+                                    {place.image && (
+                                        <img
+                                            src={place.image}
+                                            alt={name}
+                                        />
+                                    )}
+
+                                    <div className="my-trip-info">
+                                        <h2>{name}</h2>
+                                        <p>{place.country}</p>
+                                    </div>
+                                </Link>
+
+                                <div className="my-trip-actions">
+                                    <button
+                                        className="remove-button"
+                                        onClick={() =>
+                                            handleRemove(place.place_id)
+                                        }
+                                    >
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    })}
+
+                </div>
+            </main>
+
+            <footer className="footer">
+                <div className="footer-content">
+                    <h2>WanderLy.</h2>
+                    <p>
+                        Discover places. Collect moments.
+                        Make memories.
+                    </p>
+                </div>
+
+                <div className="footer-bottom">
+                    <p>Designed by Amrutha Sai.</p>
+                    <p>Made for the love of travelling ♡</p>
+                </div>
+            </footer>
+        </>
     );
 }
 

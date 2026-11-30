@@ -29,6 +29,7 @@ function SearchResults() {
         loadImages();
     }, [results]);
     return (
+        <>
         <main className="results-page">
 
             <div className="results-header">
@@ -68,6 +69,18 @@ function SearchResults() {
 
             </div>
         </main>
+        <footer className="footer">
+            <div className="footer-content">
+                <h2>WanderLy.</h2>
+                <p>Discover places. Collect moments. Make memories.</p>
+            </div>
+
+            <div className="footer-bottom">
+                <p>Designed by Amrutha Sai.</p>
+                <p>Made for the love of travelling ♡</p>
+            </div>
+        </footer>
+        </>
     );
 }
 

@@ -131,6 +131,7 @@ function DestinationDetails() {
         return 'Weather unavailable';
     }
     return (
+        <>
         <main className="destination-details">
 
             <section className="destination-hero">
@@ -218,6 +219,18 @@ function DestinationDetails() {
                 </div>
             </section>
         </main>
+        <footer className="footer">
+            <div className="footer-content">
+                <h2>WanderLy.</h2>
+                <p>Discover places. Collect moments. Make memories.</p>
+            </div>
+
+            <div className="footer-bottom">
+                <p>Designed by Amrutha Sai.</p>
+                <p>Made for the love of travelling ♡</p>
+            </div>
+        </footer>
+        </>
     );
 }
 
