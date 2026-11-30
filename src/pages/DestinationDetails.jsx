@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import getWeather from '../services/weather';
 import './DestinationDetails.css';
 import getNearbyPlaces from '../services/places';
+import getDestinationImage from '../utils/getDestinationImage';
 
 function DestinationDetails() {
     const { id } = useParams();
     const location = useLocation();
-
+    const [placeImages, setPlaceImages] = useState({});
     const destination = location.state?.destination;
     const [weather, setWeather] = useState(null);
     const [weatherLoading, setWeatherLoading] = useState(true);
@@ -59,6 +60,26 @@ function DestinationDetails() {
             setPlacesLoading(false);
         }
     }, [destination]);
+    useEffect(() => {
+        async function loadAttractionImages() {
+            for (const place of places) {
+                try {
+                    const imageUrl = await getDestinationImage(place);
+
+                    setPlaceImages((prevImages) => ({
+                        ...prevImages,
+                        [place.place_id]: imageUrl
+                    }));
+                } catch (error) {
+                    console.error('Attraction image loading failed:', error);
+                }
+            }
+        }
+
+        if (places.length > 0) {
+            loadAttractionImages();
+        }
+    }, [places]);
     const [savedIds, setSavedIds] = useState(() => {
         const savedDestinations = JSON.parse(
             localStorage.getItem('savedDestinations')
@@ -174,6 +195,13 @@ function DestinationDetails() {
                 <div className="nearby-grid">
                     {places.map((place) => (
                         <div className="nearby-card" key={place.place_id}>
+                            {placeImages[place.place_id] && (
+                                <img
+                                    src={placeImages[place.place_id]}
+                                    alt={place.name}
+                                />
+                            )}
+
                             <h3>{place.name}</h3>
                             <p>{place.formatted}</p>
                             <span>

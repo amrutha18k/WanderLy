@@ -5,6 +5,8 @@ async function getWeather(latitude, longitude) {
     const response = await fetch(url);
 
     if (!response.ok) {
+        const errorDetails = await response.json();
+        console.log("Weather API error:", errorDetails);
         throw new Error('Unable to fetch weather data');
     }
 

@@ -185,3 +185,10 @@
         font-size: 28px;
     }
 }
+.nearby-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
